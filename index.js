@@ -21,9 +21,11 @@ let messages = [
     "Very doubtful"
 ]
 
-let ball = document.querySelector(".ball")
+const ball = document.querySelector(".ball")
 
-let ballEl = document.getElementById("ball-el")
+const ballEl = document.getElementById("ball-el")
+
+
 
 function getMessage() {
 
@@ -38,6 +40,11 @@ function getMessage() {
     }, 300)
 }
 
+ball.addEventListener("click", function(){
+    getMessage()
+}
+)
+
 let lastShake = 0
 
 window.addEventListener("devicemotion", function(event) {
@@ -50,9 +57,3 @@ window.addEventListener("devicemotion", function(event) {
         getMessage()
     }
 })
-
-ball.addEventListener("click", function() {
-    if (typeof DeviceMotionEvent.requestPermission === "function") {
-        DeviceMotionEvent.requestPermission()
-    }
-}, { once: true })
